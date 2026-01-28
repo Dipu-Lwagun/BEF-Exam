@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Quiz</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+<nav class="bg-white shadow p-4 flex justify-between">
+<img class="h-[2.5rem] w-[10rem]" src="./image/bef.png.webp" alt="logo">
+  <p id="showUser" class="text-green-600 font-semibold"></p>
+</nav>
+
+<div class="flex justify-center mt-10">
+  <div id="card" class="bg-white shadow-lg p-6 rounded w-[90%] md:w-[35rem]"></div>
+</div>
+
+<script>
+  const uname = localStorage.getItem("username");
+  if(uname){
+    document.getElementById("showUser").innerText = "Welcome, " + uname;
+  }
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

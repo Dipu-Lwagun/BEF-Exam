@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Sample Exam Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gradient-to-l from-gray-600 to-pink-500">
+    <header>
+      <nav class="bg-white shadow-xl h-[3rem] flex items-center">
+        <div class="flex items-center gap-3 ml-4">
+          <img
+            class="h-[2.5rem] w-[10rem]"
+            src="./image/bef.png.webp"
+            alt="logo"
+          />
+        </div>
+      </nav>
+    </header>
+
+    <section class="m-6 text-center">
+      <h1 class="font-bold text-white text-4xl">
+        Welcome to
+        <span class="text-[#04C7C1]">Birtamod Education Foundation</span>
+      </h1>
+      <h3 class="text-white text-xl pt-4">Login to start your exam</h3>
+    </section>
+
+    <section class="flex items-center justify-center">
+      <div
+        class="w-[20rem] h-[22rem] rounded-md shadow-2xl bg-white p-4 text-center"
+      >
+        <h2 class="text-2xl font-bold text-gray-600">Log in</h2>
+
+        <div class="mt-6">
+          <i class="fa-solid fa-user"></i>
+          <input
+            type="text"
+            id="user"
+            placeholder="Your full name"
+            class="mt-2 border-b-2 w-[15rem]"
+            required
+          />
+        </div>
+
+        <div class="mt-6">
+          <i class="fa-solid fa-book"></i>
+          <input
+            type="text"
+            id="pass"
+            placeholder="Course"
+            class="mt-2 border-b-2 w-[15rem]"
+            required
+          />
+        </div>
+
+        <div class="mt-4">
+          <input type="checkbox" id="remember" required />
+          <label for="remember">Remember me</label>
+        </div>
+
+        <div class="mt-6">
+          <button
+            type="button"
+            onclick="index()"
+            class="border-2 px-10 py-2 rounded-full hover:bg-gradient-to-l from-orange-500 to-purple-500"
+          >
+            Login
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      function index() {
+        const user = document.getElementById("user").value;
+        const pass = document.getElementById("pass").value;
+
+        if (user === "" || pass === "") {
+          alert("Please fill all fields");
+          return;
+        }
+
+        // Save name in localStorage
+        localStorage.setItem("username", user);
+
+        alert("Welcome " + user);
+
+        // Go to quiz page
+        window.location.href = "home.html";
+      }
+    </script>
+  </body>
+</html>
